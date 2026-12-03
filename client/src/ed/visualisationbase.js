@@ -267,7 +267,7 @@ export class VisualisationBase
 
         const rect = PIXI.Sprite.from("../assets/images/rt/background.svg");
         rect.anchor.set(0.5, 0.5);
-        rect.scale.set(15, 55);
+        rect.scale.set(60, 55);
 
         rect.position.set(
             (object.position.x - pos.x) * 10,
@@ -529,6 +529,11 @@ export class VisualisationBase
 
         //console.log(this.components[0].visualEffects.x + " " + this.components[0].visualEffects.y)
 
+
+
+        this.test.scale.x += (this.currentScale - this.test.scale.x) * 0.06;
+        this.test.scale.y += (this.currentScale - this.test.scale.y) * 0.06;
+
         this.test.x = (DISPLAY_WIDTH/3 - this.components[0].visual[0].x * this.test.scale.x);
         this.test.y = (DISPLAY_HEIGHT/2 - this.components[0].visual[0].y * this.test.scale.y);
     }
@@ -701,8 +706,9 @@ export class VisualisationBase
 
                 const s = this.displayAreaScaleConf.physicalViewScale[this.scaleLevel]
 
-                this.test.scale.x = s;
-                this.test.scale.y = s;
+                this.currentScale = s;
+                // this.test.scale.x = s;
+                // this.test.scale.y = s;
 
                 if (s <= 0.1)
                     this.informationOverlay.setVisibleFrame(true, s);

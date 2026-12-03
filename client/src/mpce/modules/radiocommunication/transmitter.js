@@ -21,10 +21,11 @@ export class Transmitter
     #powerBrRatio = 0;
 
     #absObj = null;
+    #visualEffects = null;
 
     _electricalDevice = null;
 
-    constructor(maxCf, minCf, maxBr, minBr, maxP, minP, absObj)
+    constructor(maxCf, minCf, maxBr, minBr, maxP, minP, absObj, visualEffects = null)
     {
         this.#maxCarrierFreq = maxCf;
         this.#minCarrierFreq = minCf;
@@ -39,6 +40,7 @@ export class Transmitter
         this.#powerBrRatio = ratio === NaN ? 1 : ratio;
         
         this.#absObj = absObj;
+        this.#visualEffects = visualEffects;
 
         this._electricalDevice = new ElectricalDevice(minP, maxP);
 
@@ -82,6 +84,8 @@ export class Transmitter
         // setTimeout(() => {
         //     this._electricalDevice.setPower(this.#minPower);
         // }, msg.length * 1000 / this.#bitRate);
+
+        this.#visualEffects.setVisibleForMs("signalSend", true, 1500);
 
         return true;
     }

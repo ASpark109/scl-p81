@@ -13,6 +13,7 @@ export class SignalsHub
     {
         if (!this.#channels.has(carrierFreq))
         {
+
             this.#channels.set(carrierFreq, new Channel(carrierFreq));
         }
 
@@ -35,13 +36,18 @@ export class SignalsHub
 
     sendSignal(carrierFreq, signal, position, bitRate)
     {
+        console.log("QQQQQQQQQQQQ")
         if (!(signal instanceof Uint8Array))
         {
+            console.log("AAAAAA")
             return false;
         }
 
+        console.log(this.#channels)
+
         if (this.#channels.has(carrierFreq))
         {
+            console.log("LLLLLLLLLLL " + carrierFreq)
             this.#channels.get(carrierFreq).sendSignal(signal, position, bitRate);
         }
     }

@@ -253,6 +253,24 @@
         },
 
         {
+            "name": "constraint_Stage_LeftLeg_lock",
+            "objectType": "constraint",
+
+            "bodyA": "stage",
+            "bodyB": "leftLeg",
+
+            "pointA": {"x": -15, "y": 125},
+            "pointB": {"x": 0, "y": -45},
+
+            "visible": true,
+
+            "stiffness": 1,
+            "damping": 1,
+            "angularStiffness": 1,
+            "angularDamping": 1
+        },
+
+        {
             "name": "constraint_Stage_RightLeg",
             "objectType": "constraint",
 
@@ -284,6 +302,24 @@
 
             "length": 35.5,
             "ranges": {"min": 35, "max": 110},
+            "visible": true,
+
+            "stiffness": 1,
+            "damping": 1,
+            "angularStiffness": 1,
+            "angularDamping": 1
+        },
+
+        {
+            "name": "constraint_Stage_RightLeg_lock",
+            "objectType": "constraint",
+
+            "bodyA": "stage",
+            "bodyB": "rightLeg",
+
+            "pointA": {"x": 15, "y": 125},
+            "pointB": {"x": 0, "y": -45},
+
             "visible": true,
 
             "stiffness": 1,

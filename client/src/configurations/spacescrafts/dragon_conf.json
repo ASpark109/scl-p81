@@ -74,14 +74,14 @@
                     {
                         "id": "lRCR",
                         "position": {"x": -7.5, "y": 0},
-                        "thrust": 200,
+                        "thrust": 800,
                         "direction": "left",
                         "fuel": 10
                     },
                     {
                         "id": "rRCR",
                         "position": {"x": 7.7, "y": 0},
-                        "thrust": 200,
+                        "thrust": 800,
                         "direction": "right",
                         "fuel": 10
                     }
@@ -127,7 +127,7 @@
 
                 "laserRangeFinder":
                 {
-                    "distance": 100,
+                    "distance": 170,
                     "maxP": 500,
                     "minP": 100
                 }

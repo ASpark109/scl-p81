@@ -15,11 +15,15 @@ export class Engine
     #fuelFlow = 0;
     #currentInclination = 0;
 
+    #visualEffectId = 0;
+
     #visualEffect = null;
 
     constructor(rocketBody, abstructModel, conf, engId, physCallback, absCallback, visualEffect)
     {
         this.#id = engId; // "eng" + endId
+        this.#visualEffectId = "thrustFlame" + engId;
+
         this.#maxThrust = conf.maxThrust;
 
         this.#maxInclination = conf.inclination;
@@ -56,7 +60,7 @@ export class Engine
         let forceV = {x: Math.cos(this.#currentInclination * Math.PI / 180) * f,
                       y: -Math.sin(this.#currentInclination * Math.PI / 180) * f}
         
-        console.log(forceV)
+        //console.log(forceV)
         
         this.#updateStateAbsCallback(this.#id, {x: forceV.x, y: forceV.y});
     }
@@ -65,6 +69,7 @@ export class Engine
 
     _setFuelFlow(flow)
     {
+        //console.log(flow)
         if (flow === this.#fuelFlow)
         {
             return;
@@ -75,7 +80,7 @@ export class Engine
         {
             this.#thrust = 0;
             this.#isActive = false;
-            this.#visualEffect.setVisualAndPlay("thrustFlame", false, false);
+            this.#visualEffect.setVisualAndPlay(this.#visualEffectId, false, false);
         }
         else
         {
@@ -97,7 +102,7 @@ export class Engine
             this.#currentInclination = newInclination;
             this.#updateState()
 
-            this.#visualEffect.setEffectAngle("thrustFlame", newInclination);
+            this.#visualEffect.setEffectAngle(this.#visualEffectId, newInclination);
         }
     }
 
@@ -108,18 +113,18 @@ export class Engine
 
     inclination()
     {
-        console.log("hello " + this.#currentInclination)
+        //console.log("hello " + this.#currentInclination)
         return this.#currentInclination;
     }
 
     start()
     {
-        console.log("want to start engine")
+        console.log("want to start engine " + this.#fuelFlow)
         if (this.#fuelFlow > 100)
         {
             console.log("engine is started")
             this.#isActive = true;
-            this.#visualEffect.setVisualAndPlay("thrustFlame", true, true);
+            this.#visualEffect.setVisualAndPlay(this.#visualEffectId, true, true);
             this.#updateState()
         }
         else

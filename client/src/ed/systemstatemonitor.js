@@ -96,8 +96,8 @@ export class SystemStateMonitor
 
         let totalWidth = this.systemStateContainer.children.reduce((sum, child) => sum + child.width + 30, 0);
 
-        const col = ((this.systemStateContainer.children.length - 1) % 3) * 550
-        const row = Math.floor((this.systemStateContainer.children.length - 1) / 3) * 950;
+        const col = ((this.systemStateContainer.children.length - 1) % 4) * 550
+        const row = Math.floor((this.systemStateContainer.children.length - 1) / 4) * 950;
 
         newMonitor.x = 20 + col;
         newMonitor.y = 70 + row;

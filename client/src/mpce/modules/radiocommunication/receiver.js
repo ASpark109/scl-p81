@@ -12,15 +12,17 @@ export class Receiver
     #minCarrierFreq = 0;
 
     #absObj = null;
+    #visualEffects = null;
 
     _electricalDevice = null;
 
-    constructor(maxCf, minCf, maxP, minP, absObj)
+    constructor(maxCf, minCf, maxP, minP, absObj, visualEffects = null)
     {
         this.#maxCarrierFreq = maxCf;
         this.#minCarrierFreq = minCf;
 
         this.#absObj = absObj;
+        this.#visualEffects = visualEffects;
 
         this._electricalDevice = new ElectricalDevice();
         this._iframe = UserInteractionInterface.getIframeWithId(absObj.id, null);
@@ -76,6 +78,9 @@ export class Receiver
     iframe()
     {
         console.log(this._iframe)
+
+        this.#visualEffects.setVisibleForMs("signalReceived", true, 1500);
+
         return this._iframe;
     }
 

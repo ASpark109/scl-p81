@@ -34,7 +34,7 @@ export class Tank
         {
             this.#fuelWeight += weight;
 
-            Matter.Body.setMass(this.#physical, this.#physical.mass + weight / 1000);
+            Matter.Body.setMass(this.#physical, this.#physical.mass + weight / 6000);
             
             return true;
         }
@@ -48,7 +48,7 @@ export class Tank
             // console.log(this.#fuelWeight)
             this.#fuelWeight -= weight;
             
-            Matter.Body.setMass(this.#physical, this.#physical.mass - weight / 1000);
+            Matter.Body.setMass(this.#physical, this.#physical.mass - weight / 6000);
 
             return true;
         }

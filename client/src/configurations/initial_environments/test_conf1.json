@@ -7,26 +7,27 @@
     "spaceCrafts": 
     [
         {
-            "Name": "FALCON9_ST1",
-            "displayName": "Falcon9St1_Optimus",
+            "Name": "HARMONY_MODULE",
+            "displayName": "Harmony",
             "type": "spacecraft",
             "isManned": true,
 
-            "Position": {"x": 0, "y": -6671000},
+            "Position": {"x": 40, "y": -6971000},
             "Velocity": {"x": 7730, "y": 0},
 
-            "RotationAngle": 90
+            "RotationAngle": 0
         },
+
         {
-            "Name": "FALCON9_ST1",
-            "displayName": "Falcon9St1_Appolo",
+            "Name": "UNITY_MODULE",
+            "displayName": "Unity",
             "type": "spacecraft",
             "isManned": true,
 
-            "Position": {"x": 70, "y": -6671000},
-            "Velocity": {"x": 7730.06, "y": 0},
+            "Position": {"x": 30, "y": -6971000},
+            "Velocity": {"x": 7730, "y": 0},
 
-            "RotationAngle": -90
+            "RotationAngle": 0
         }
     ],
 

@@ -3,7 +3,7 @@ import { Vector } from '../../utils/vector.js';
 
 import Matter from 'matter-js';
 
-const AC = 0.0000000102;
+const AC = 0.0000000102 / 6.15;
 
 class Unit
 {
@@ -182,7 +182,10 @@ export class RCSBlock extends ModuleBase
 
     async activateUnitAFor(duration)
     {
-        return await this.#activateUnit(this.#unitsState.A, duration);
+        if (!this.#unitsState.A.isEnabled)
+        {
+            return await this.#activateUnit(this.#unitsState.A, duration);
+        }
     }
 
     enableUnitA()
@@ -199,7 +202,10 @@ export class RCSBlock extends ModuleBase
 
     async activateUnitBFor(duration)
     {
-        return await this.#activateUnit(this.#unitsState.B, duration);
+        if (!this.#unitsState.B.isEnabled)
+        {
+            return await this.#activateUnit(this.#unitsState.B, duration);
+        }
     }
 
     enableUnitB()
@@ -216,7 +222,10 @@ export class RCSBlock extends ModuleBase
 
     async activateUnitCFor(duration)
     {
-        return await this.#activateUnit(this.#unitsState.C, duration);
+        if (!this.#unitsState.C.isEnabled)
+        {
+            return await this.#activateUnit(this.#unitsState.C, duration);
+        }
     }
 
     enableUnitC()

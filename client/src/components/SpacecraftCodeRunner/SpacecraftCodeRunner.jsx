@@ -307,6 +307,28 @@ function SpacecraftCodeRunner({code,
                                         }
                                     }
                                 });
+
+                                window.addEventListener("keydown", (event) => {
+                                    window.parent.postMessage({
+                                        type: "eventMessage",
+                                        eventName: "keyboard-down",
+                                        data: {
+                                            key: event.key,
+                                            code: event.code
+                                        }
+                                    }, "*");
+                                });
+
+                                window.addEventListener("keyup", (event) => {
+                                    window.parent.postMessage({
+                                        type: "eventMessage",
+                                        eventName: "keyboard-up",
+                                        data: {
+                                            key: event.key,
+                                            code: event.code
+                                        }
+                                    }, "*");
+                                });
                             }
 
                             setEventProcessorForName(eventName, func)
@@ -459,6 +481,8 @@ function SpacecraftCodeRunner({code,
     useEffect(() => {
         let model = UserInteractionInterface.getControlModel(spaceCraftName, mode);
 
+        console.log(spaceCraftName)
+
         UserInteractionInterface.addIframe(spaceCraftName, iframeRef, mode);
 
         const listener = async (event) => {
@@ -493,6 +517,38 @@ function SpacecraftCodeRunner({code,
         window.addEventListener("message", listener);
         return () => window.removeEventListener("message", listener);
     }, [isEnvInit]);
+
+    useEffect(() => {
+        const handleKeyDown = (event) => {
+            iframeRef.current?.contentWindow?.postMessage({
+                type: "eventMessage",
+                eventName: "keyboard-down",
+                data: {
+                    key: event.key,
+                    code: event.code
+                }
+            }, "*");
+        };
+
+        const handleKeyUp = (event) => {
+            iframeRef.current?.contentWindow?.postMessage({
+                type: "eventMessage",
+                eventName: "keyboard-up",
+                data: {
+                    key: event.key,
+                    code: event.code
+                }
+            }, "*");
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        window.addEventListener("keyup", handleKeyUp);
+
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+            window.removeEventListener("keyup", handleKeyUp);
+        };
+    }, []);
 
     return (
         <iframe

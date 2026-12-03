@@ -10,7 +10,7 @@ export class DockingOperator
     #mEngine = null;
     #mDockingSpacecrafts = [];
 
-    #mDemp = 0.5; // винести в константи, або конфігурацію
+    #mDemp = 0.8; // винести в константи, або конфігурацію
     #mStif = 0.001
 
     #mode = null;
@@ -38,7 +38,9 @@ export class DockingOperator
                     continue;
                 }
 
-                this.doDock(pair.bodyA, pair.bodyB)
+                setTimeout(() => {
+                    this.doDock(pair.bodyA, pair.bodyB);
+                }, 4000);
 
                 //console.log("welcome!")
             }
@@ -199,7 +201,7 @@ export class DockingOperator
 
             this.dockingFinalizing(dockConstraint1, dockConstraint2, first, second)
 
-        }, 7000)
+        }, 3000)
     }
 
     dockingFinalizing(dockConstraint1, dockConstraint2, first, second)
@@ -236,8 +238,6 @@ export class DockingOperator
                 dockConstraint1.damping = 1;
                 dockConstraint2.damping = 1;
                 clearInterval(i);
-
-
 
                 iframe1.current?.contentWindow.postMessage(
                 { type: "eventMessage", eventName, data: {portId: first.dockId.dock, spacecraftName: displayName2}},

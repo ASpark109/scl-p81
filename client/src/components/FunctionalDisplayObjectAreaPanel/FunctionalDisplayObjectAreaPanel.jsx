@@ -14,9 +14,9 @@ const FunctionalDisplayObjectAreaPanel = ({onClick, scale, isMapViewEnabled, onF
 
     return (
         <div className='functionalDisplayObjectAreaPanel'>
-            <button className="panel-button">
+            {/* <button className="panel-button">
                 <span>button1</span>
-            </button>
+            </button> */}
             <button className="panel-button" onClick={() => onClick("interior")}>
                 <BsLayersHalf className="icon" />
             </button>

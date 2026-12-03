@@ -112,6 +112,7 @@ input[type="number"]::-webkit-inner-spin-button {
     font-family: "Consolas", "Courier New", monospace;
     white-space: pre-wrap;
     letter-spacing: 1px;
+    color: #00b7ff;
 }
 
 .asciiText {

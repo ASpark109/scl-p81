@@ -16,7 +16,7 @@ export class Lighting
         setTimeout(() => {
             this.#visualEffects.setVisible("dockingPortLight2", enable);
         }, 750);
-    }
+    }    
 
     enablePositionLights(enable)
     {
@@ -29,6 +29,7 @@ export class Lighting
         }
         else
         {
+            this.#visualEffects.setVisible("positionLightsR", false);
             clearInterval(this.#positionLightsFlashing);
         }
     }

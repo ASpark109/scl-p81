@@ -112,11 +112,12 @@ export class SystemControllModel
         }
         case "GCS":
         {
+            UserInteractionInterface.addSpacecraftId(1000, "graundComSystem", this.#mode);
             let {GCM, monitorInter} = buildGCM(physicalmodel, abstructModel, this.#signalHub, conf);
             this.#spacecrafts.push(GCM);
 
             let {obj, map} = this.generateAbsModel(GCM);
-
+            
             UserInteractionInterface.addControlModel(map, configuration.displayName, this.#mode);
             Configurationsfactory.addGeneratedAbsConfiguration("GCS", obj);
             

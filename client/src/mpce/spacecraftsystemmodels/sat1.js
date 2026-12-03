@@ -73,8 +73,22 @@ export function build_sat1(physicalModel, abstructModel, visualEffects, signalHu
 
     // *** Radio Communication ***
     
-    let t = new Transmitter(1, 1, 100, 1, 400, 200, abstructModel);
-    let r = new Receiver(1, 1, 1, 1, abstructModel);
+    let radioConf = conf.parts.find(item => item.name === "stage").radioCommunication;
+
+    let t = new Transmitter(radioConf.transmitter.maxCarrierFrequency,
+                            radioConf.transmitter.minCarrierFrequency,
+                            radioConf.transmitter.maxBitRate,
+                            radioConf.transmitter.minBitRate,
+                            radioConf.transmitter.maxPower,
+                            radioConf.transmitter.maxPower,
+                            abstructModel,
+                            visualEffects);
+    let r = new Receiver(radioConf.receiver.maxCarrierFrequency,
+                         radioConf.receiver.minCarrierFrequency,
+                         radioConf.receiver.maxPower,
+                         radioConf.receiver.minPower,
+                         abstructModel,
+                         visualEffects);
     let rc = new RadioCommunication(t, r);
 
     signalHub.registerRadioModule(t);

@@ -39,7 +39,7 @@ export class TransmitterGCM
         this.#bitRate = Math.max(this.#minBr, Math.min(newBitRate, this.#maxBr));
     }
 
-    carrierFreq()
+    frequency()
     {
         console.log(this.#carrierFreq)
         return this.#carrierFreq;

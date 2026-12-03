@@ -54,4 +54,9 @@ export class Navigation
     {
         return ((Math.atan2(-this.#abstructModel.position.y, this.#abstructModel.position.x) * 180 / Math.PI + 360) % 360).toFixed(2);
     }
+
+    mass()
+    {
+        return this.#physicalModel.mass * 6000;
+    }
 }

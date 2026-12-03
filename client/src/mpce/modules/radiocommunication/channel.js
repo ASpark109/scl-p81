@@ -25,7 +25,9 @@ export class Channel
 
     sendSignal(signal, position, bitRate)
     {
-        //console.log(signal)
+        console.log(this.#freq)
+        console.log(signal)
+
         for (let receiver of this.#receivers)
         {
             let recPos = receiver.position();
@@ -62,11 +64,13 @@ export class Channel
                 //     }
                 // }, 1000 / bitRate);
 
-                window.parent.postMessage(
-                { type: "ground-communication-system", signal, freq: this.#freq, bitRate},
-                "*");
+
 
             }, t * 1000);
         }
+
+        window.parent.postMessage(
+            { type: "ground-communication-system", signal, freq: this.#freq, bitRate},
+        "*");
     }
 }

@@ -14,6 +14,7 @@ import { LaserRangeFinder } from "../modules/rpo/laserrangefinder.js";
 import { EnginesForceSink } from "../modules/enginesforcesink.js";
 import { TurboPump } from "../modules/turbopump.js";
 import { Navigation } from "../modules/navigation.js";
+import { LandingLegLock } from "../modules/landingleglock.js";
 
 class System
 {
@@ -41,9 +42,10 @@ class System
 
 class Leg
 {
-    constructor(pneumaticActuator)
+    constructor(pneumaticActuator, lock)
     {
         this.PneumaticBlock = pneumaticActuator;
+        this.Lock = lock;
     }
 }
 
@@ -128,13 +130,19 @@ export function buildSt1_falcon9(physicalModel, abstructModel, visualEffects, si
     let actuator1 = physicalModel.constraints.find(item => item.name === "constraint_Stage_LeftLeg_support");
     let actuator2 = physicalModel.constraints.find(item => item.name === "constraint_Stage_RightLeg_support");
 
+    let lockConstraint1 = physicalModel.constraints.find(item => item.name === "constraint_Stage_LeftLeg_lock");
+    let lockConstraint2 = physicalModel.constraints.find(item => item.name === "constraint_Stage_RightLeg_lock");
+
     let pneumaticActuatorConf = conf.parts.find(item => item.name === "stage").landingLegPneumaticSystem;
 
     let pneumaticActuator1 = new PneumaticActuator(actuator1, pneumaticActuatorConf);
     let pneumaticActuator2 = new PneumaticActuator(actuator2, pneumaticActuatorConf);
 
-    let leg1 = new Leg(pneumaticActuator1);
-    let leg2 = new Leg(pneumaticActuator2);
+    const lock1 = new LandingLegLock(physicalModel, lockConstraint1);
+    const lock2 = new LandingLegLock(physicalModel, lockConstraint2);
+
+    let leg1 = new Leg(pneumaticActuator1, lock1);
+    let leg2 = new Leg(pneumaticActuator2, lock2);
 
     let landingLegs = new LandingLegs(leg1, leg2);
     

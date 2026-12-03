@@ -39,7 +39,7 @@ class System
         this.RPO = rpo;
         this.TCS = tcs;
         this.ECLSS = eclss;
-        this.Navigation = nav
+        this.Navigation = nav;
     }
 }
 

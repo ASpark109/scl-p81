@@ -8,8 +8,8 @@
             "master": true,
             "objectType": "rectangle",
             "isVisualPart": true,
-            "image_dev": "../assets/images/dev/harmonyModule.svg",
-            "image_main": "../assets/images/rt/harmonyModule.svg",
+            "image_dev": "../assets/images/dev/harmonyModule_3.svg",
+            "image_main": "../assets/images/rt/harmonyModule_3.svg",
             "zIndex": 10,
 
             "componentMass": 14300,

@@ -18,9 +18,9 @@ export class Canadarm
         this.#physicalModel = physicalModel;
         this.#mainModule = physicalModel.bodies.find(item => item.name === "stage");
         
-        this.#directions.set(-1, -0.0004);
+        this.#directions.set(-1, -0.0002);
         this.#directions.set(0, 0);
-        this.#directions.set(1, 0.0004);
+        this.#directions.set(1, 0.0002);
 
         let joints = [physicalModel.bodies.find(item => item.name === "canadarm1"),
                         physicalModel.bodies.find(item => item.name === "canadarm2"),
@@ -129,8 +129,8 @@ export class Canadarm
     info()
     {
         return {
-            x: ((this.#joints[3].joint.position.x - this.#joints[0].joint.position.x) / 10).toFixed(1),
-            y: ((this.#joints[3].joint.position.y - this.#joints[0].joint.position.y) / 10).toFixed(1),
+            x: ((this.#joints[3].joint.position.x - this.#joints[0].joint.position.x) / 10).toFixed(3),
+            y: ((this.#joints[3].joint.position.y - this.#joints[0].joint.position.y) / 10).toFixed(3),
             active: this.#isEnabled
         }
     }

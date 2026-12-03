@@ -61,7 +61,7 @@ export class TurboPump
 
         const fuelFlow = this.#maxFuelFlowPerSec * newValue / 100;
 
-        console.log("Set Valve Throttle: " + fuelFlow + " eng:" + engineId);
+        //console.log("Set Valve Throttle: " + fuelFlow + " eng:" + engineId);
 
         if (this.#isEnabled)
         {

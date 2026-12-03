@@ -334,7 +334,7 @@ export class RPO extends PIXI.Container
                     this.#conf.dimensions.y / 2 + item.dockPorts[i].y * this.#scaleLRF
                 );
                 
-                dock.rotation = item.dockPorts[i].angle;
+                dock.rotation = item.dockPorts[i].angle * Math.PI / 180;
 
                 this.#laserRangeFinderDetectedObj.addChild(dock);
             }

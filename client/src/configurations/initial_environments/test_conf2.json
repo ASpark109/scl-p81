@@ -1,0 +1,108 @@
+{
+    "_comment": "1m in physical engine equal to 10px//5.98e24   7730",
+
+    "EnvironmentWidth": 150000000,
+    "EnvironmentHeight": 150000000,
+
+    "spaceCrafts": 
+    [
+        {
+            "Name": "HARMONY_MODULE",
+            "displayName": "Harmony",
+            "type": "spacecraft",
+            "isManned": true,
+
+            "Position": {"x": 40, "y": -6971000},
+            "Velocity": {"x": 0, "y": 0},
+
+            "RotationAngle": 0
+        },
+
+        {
+            "Name": "DRAGON",
+            "displayName": "Dragon",
+            "type": "spacecraft",
+            "isManned": true,
+
+            "Position": {"x": 60, "y": -6971000},
+            "Velocity": {"x": 0, "y": 0},
+
+            "RotationAngle": 0
+        },
+
+        {
+            "Name": "UNITY_MODULE",
+            "displayName": "Unity",
+            "type": "spacecraft",
+            "isManned": true,
+
+            "Position": {"x": 30, "y": -6971000},
+            "Velocity": {"x": 0, "y": 0},
+
+            "RotationAngle": 0
+        },
+
+        {
+            "Name": "SAT1",
+            "displayName": "Iridium_145",
+            "type": "spacecraft",
+            "isManned": true,
+
+            "Position": {"x": -4000, "y": -7156000},
+            "Velocity": {"x": 0, "y": 0},
+
+            "RotationAngle": 0
+        },
+
+        {
+            "Name": "FALCON9_ST1",
+            "displayName": "Falcon9St1_Optimus",
+            "type": "spacecraft",
+            "isManned": true,
+
+            "Position": {"x": -7156000, "y": 0},
+            "Velocity": {"x": 0, "y": 0},
+
+            "RotationAngle": -90
+        },
+
+        {
+            "Name": "FALCON9_ST1",
+            "displayName": "Falcon9St1_Appolo",
+            "type": "spacecraft",
+            "isManned": true,
+
+            "Position": {"x": 0, "y": 6971000},
+            "Velocity": {"x": 0, "y": 0},
+
+            "RotationAngle": 0
+        }
+    ],
+
+    "groundCommunicationSystem":
+    [
+        {
+            "Name": "GCS",
+            "displayName": "graundComSystem",
+            "type": "groundCommunicationSystem",
+
+            "position": 0
+        }
+    ],
+
+    "spaceObjects":
+    [       
+        {
+            "Name": "Earth",
+            "type": "spaceobject",
+
+            "Position": {"x": 0, "y": 0},
+            "Velocity": {"x": 0, "y": 0},
+
+            "Radius": 6371000,
+            "Mass": 0,
+            "RotationSpeed": 0,
+            "RotationAngle": 0
+        }
+    ]
+}

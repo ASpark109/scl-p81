@@ -51,21 +51,26 @@ export default function GroundComSystem({isVisible, mode}) {
 
     useEffect(() => {
         const listener = async (event) => {
-            const { type, eventName, signal, freq, bitRate} = event.data || {};
+            const { type, eventName, signal, freq, bitRate } = event.data || {};
 
-            if (type === "ground-communication-system" && (freq === frequency || frequency === ""))
-            {
+            if (type === "ground-communication-system" && (freq === frequency || frequency === "")) {
                 let count = 0;
 
                 const interval = setInterval(() => {
-                    if (!signal || count >= signal.length) {
+                    if (!signal || count >= signal.length)
+                    {
+                        setHexText(hexText => hexText + ">>" + " ");
+                        setAsciiTextText(asciiText => asciiText + ">");
                         clearInterval(interval);
                         return;
                     }
 
                     const value = signal[count];
                     const hexValue = value.toString(16).toUpperCase().padStart(2, "0");
-                    const asciiValue = value === 0 ? "0" : String.fromCharCode(value);
+
+                    // друкований ASCII-діапазон: 32 (space) — 126 (~)
+                    const isPrintable = value >= 32 && value <= 126;
+                    const asciiValue = isPrintable ? String.fromCharCode(value) : ".";
 
                     setHexText(hexText => hexText + hexValue + " ");
                     setAsciiTextText(asciiText => asciiText + asciiValue);
@@ -74,10 +79,10 @@ export default function GroundComSystem({isVisible, mode}) {
                 }, 50);
             }
         };
-    
+
         window.addEventListener("message", listener);
         return () => window.removeEventListener("message", listener);
-    });
+    }, [frequency]);
 
     useEffect(() => {
         //TODO

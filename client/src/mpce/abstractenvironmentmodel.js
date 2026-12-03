@@ -89,6 +89,7 @@ export class AbstractEnvironmentModel
     #mDockedSpaceCrafts = [];
 
     #deltaTime = 0.01666
+    #oldTime = performance.now();
 
     #closeGroupCount = 0;
     #isGroupExists = false;
@@ -155,7 +156,7 @@ export class AbstractEnvironmentModel
 
             if (Math.abs(angleDiff) <= radarFovDeg / 2)
             {
-                result.push({x: dx, y: dy});
+                result.push({scId: item.id, x: dx, y: dy});
             }
         }
 
@@ -183,9 +184,9 @@ export class AbstractEnvironmentModel
         //! TODO
     }
 
-    update()
+    update(dt)
     {
-        this.integratePhysics()
+        this.integratePhysics(dt)
 
         if (this.count === 30)
         {
@@ -208,7 +209,7 @@ export class AbstractEnvironmentModel
 
     calculateDistances1()
     {
-        const closeDis = 200;
+        let closeDis = 200;
 
         if (!this.#isGroupExists)
         {
@@ -254,7 +255,7 @@ export class AbstractEnvironmentModel
 
                     let dis = Math.sqrt(x*x + y*y);
 
-                    if ((dis-6371000) < closeDis)
+                    if ((dis-6371000) < 10000)
                     {
                         this.#closeGroupCount = 2;
                         this.#groupLieder = sb;
@@ -284,7 +285,10 @@ export class AbstractEnvironmentModel
 
                     let dis = Math.sqrt(x*x + y*y);
                     if (this.#groupLieder.type === "sb")
+                    {
+                        closeDis = 10000;
                         dis = dis - 6371000;
+                    }
 
                     if (dis < closeDis && sc.isClose === false)
                     {
@@ -299,6 +303,7 @@ export class AbstractEnvironmentModel
                     }
                     else if (dis > closeDis && sc.isClose === true)
                     {
+                        console.log("dist")
                         this.#closeGroupCount--;
                         sc.isClose = false;
                         let func = this.#callbacks.get("objectsDistancing");
@@ -338,6 +343,9 @@ export class AbstractEnvironmentModel
     //: private
     integratePhysics(dt)
     {
+        // const newTime = performance.now();
+        // let dt = 0;
+
         for (let i = 0; i < this.#mSpacecrafts.length; i++)
         {
             let spacecraft = this.#mSpacecrafts[i];
@@ -352,24 +360,31 @@ export class AbstractEnvironmentModel
             const ax = spacecraft.position.x * factor;
             const ay = spacecraft.position.y * factor;
 
-            const tx = spacecraft.force.x / (spacecraft.physicalObj.bodies[0].mass * 1000)
-            const ty = spacecraft.force.y / (spacecraft.physicalObj.bodies[0].mass * 1000)
+            const tx = spacecraft.force.x / (spacecraft.physicalObj.bodies[0].mass * 6000)
+            const ty = spacecraft.force.y / (spacecraft.physicalObj.bodies[0].mass * 6000)
 
             const accX = ax + tx;
             const accY = ay + ty;
 
             spacecraft.grav = {x: ax, y: ay};
 
-            // if (spacecraft.id === 2)
+            
+
+            //dt = (newTime - this.#oldTime) / 1000;
+
+            spacecraft.velocity.x += accX * dt;
+            spacecraft.velocity.y += accY * dt;
+
+            spacecraft.position.x += spacecraft.velocity.x * dt;
+            spacecraft.position.y += spacecraft.velocity.y * dt;
+
+            // if (spacecraft.id === 4)
             // {
-            //     console.log(Math.hypot(accX, accY) + " " + accX + " " + accY)
+            //     console.log(Math.hypot(accX, accY) + " " + accX + " " + accY + " " + spacecraft.velocity.y)
             // }
-
-            spacecraft.velocity.x += accX * this.#deltaTime;
-            spacecraft.velocity.y += accY * this.#deltaTime;
-
-            spacecraft.position.x += spacecraft.velocity.x * this.#deltaTime;
-            spacecraft.position.y += spacecraft.velocity.y * this.#deltaTime;
         }
+
+        // console.log(dt)
+       // this.#oldTime = newTime;
     }
 }

@@ -27,8 +27,8 @@ export function buildGCM(abstructModel, visualEffects, signalHub, conf)
 
     // *** Radio Communication ***
     
-    let t = new TransmitterGCM(1, 1, 100, 1, abs);
-    let r = new ReceiverGCS(1, 1, 1, 1, abs);
+    let t = new TransmitterGCM(3500, 2150, 5, 1, 400, 100, abs);
+    let r = new ReceiverGCS(3500, 2100, 300, 100, abs);
     let rc = new RadioCommunication(t, r);
 
     signalHub.registerRadioModule(t);

@@ -1,3 +1,5 @@
+import { UserInteractionInterface } from "../../userinteractioninterface";
+
 export class ReceiverGCS
 {
     #signalHub = null;
@@ -16,6 +18,9 @@ export class ReceiverGCS
         this.#minCarrierFreq = minCf;
 
         this.#absObj = absObj;
+        this._iframe = UserInteractionInterface.getIframeWithId(1000, null);
+
+        console.log(this._iframe)
 
         this.setCarrierFreq(this.#minCarrierFreq);
     }
@@ -40,6 +45,11 @@ export class ReceiverGCS
         return this.#signalsStorage;
     }
 
+    frequency()
+    {
+        return this.#carrierFreq;
+    }
+
     enable()
     {
         if (!this.#isEnabled)
@@ -59,6 +69,12 @@ export class ReceiverGCS
     }
 
     // =============== SIGNAL HUB ===============
+
+    iframe()
+    {
+        console.log("IFRAAAAAAAAAME")
+        return this._iframe;
+    }
 
     position()
     {
