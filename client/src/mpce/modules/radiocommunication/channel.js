@@ -25,9 +25,6 @@ export class Channel
 
     sendSignal(signal, position, bitRate)
     {
-        console.log(this.#freq)
-        console.log(signal)
-
         for (let receiver of this.#receivers)
         {
             let recPos = receiver.position();
@@ -63,8 +60,6 @@ export class Channel
                 //         clearInterval(send);
                 //     }
                 // }, 1000 / bitRate);
-
-
 
             }, t * 1000);
         }

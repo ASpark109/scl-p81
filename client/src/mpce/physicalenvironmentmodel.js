@@ -50,21 +50,10 @@ export class PhysicalEnvironmentModel
     #correctPosition = null;
     #correctPositionGround = null;
 
-
     #oldVel = 0;
 
     constructor(configuration, mode)
     {
-        // setInterval(() => {
-
-        //     if (this.#nearbyObjects.length !== 0)
-        //     {
-        //         // console.log(this.#nearbyObjects[1].phys.bodies[0].velocity.y)
-        //         console.log((this.#nearbyObjects[1].phys.bodies[0].velocity.y - this.#oldVel) * 60 / 10)
-        //         this.#oldVel = this.#nearbyObjects[1].phys.bodies[0].velocity.y
-        //     }
-        // }, 1000)
-
         this.#mode = mode;
 
         if (configuration != null)
@@ -89,7 +78,6 @@ export class PhysicalEnvironmentModel
     {
         this.#callbacks = callbacks;
     }
-
 
     initialize(abstractUpdate, container, containerPhys)
     {
@@ -123,7 +111,6 @@ export class PhysicalEnvironmentModel
             this.#mAbstractUpdate(this.#dt)
         })
 
-
         this.render = Matter.Render.create({
             element: container.current,
             engine: this.#mEngine,
@@ -134,16 +121,11 @@ export class PhysicalEnvironmentModel
             }
         });
 
-        //Matter.Render.run(render)
-
-        //==========================================
-
         this.#mEngineInter = Engine.create();
         this.#mWorldInter = this.#mEngineInter.world;
         this.#mRunnerInter = Runner.create({
             isFixed: true
         });
-        
 
         this.#mWorldInter.gravity.x = 0;
         this.#mWorldInter.gravity.y = 0;
@@ -170,17 +152,11 @@ export class PhysicalEnvironmentModel
                 {
                     let spacecraft = this.#nearbyObjects[1];
 
-                    //console.log(spacecraft.phys.bodies[0].position.x + " " + spacecraft.phys.bodies[0].position.y)
-                    
-                    //console.log(masterSc.phys.bodies[0].angle * 180 / Math.PI)
-
                     const angle = masterSc.phys.bodies[0].angle * 180 / Math.PI;
                     const x = Math.sin(angle * Math.PI / 180) * 6371000;
                     const y = -Math.cos(angle * Math.PI / 180) * 6371000;
                     const relDisX = spacecraft.phys.bodies[0].position.x - masterSc.phys.bodies[0].position.x;
                     const relDisY = spacecraft.phys.bodies[0].position.y - masterSc.phys.bodies[0].position.y;
-
-                    console.log(x + " " + y)
 
                     spacecraft.abs.position.x = x + relDisX/10;
                     spacecraft.abs.position.y = y + relDisY/10;
@@ -231,7 +207,6 @@ export class PhysicalEnvironmentModel
                     let spacecraft = this.#nearbyObjects[i];
 
                     // тут поки все працює (до кінця не розумію як) якщо змінюється кількість кадрів в секунду, чи в delta в abs, це всьо перестане працювати
-
                     spacecraft.abs.velocity.x = masterSc.abs.velocity.x + (spacecraft.phys.bodies[0].velocity.x - masterSc.phys.bodies[0].velocity.x) / 10 * (1/ this.#dt)
                     spacecraft.abs.velocity.y = masterSc.abs.velocity.y + (spacecraft.phys.bodies[0].velocity.y - masterSc.phys.bodies[0].velocity.y) / 10 * (1/ this.#dt)
 
@@ -249,16 +224,9 @@ export class PhysicalEnvironmentModel
             }
             else if (masterSc.phys.bodies[0].type === "spacebody")
             {
-                // let dv = this.#nearbyObjects[1].abs.velocity.y - this.#oldVel;
-                // console.log(dv / this.#dt)
-
-                // this.#oldVel = this.#nearbyObjects[1].abs.velocity.y;
-
                 for (let i = 1; i < this.#nearbyObjects.length; i++)
                 {
                     let spacecraft = this.#nearbyObjects[i];
-
-                    //console.log(spacecraft.abs.grav)
 
                     // тут поки все працює (до кінця не розумію як) якщо змінюється кількість кадрів в секунду, чи в delta в abs, це всьо перестане працювати
                     spacecraft.abs.velocity.x = Number((spacecraft.phys.bodies[0].velocity.x / 10 * (1/ this.#dt)).toFixed(1))
@@ -275,7 +243,6 @@ export class PhysicalEnvironmentModel
                         }
                     );
 
-                    // console.log(spacecraft.phys.bodies[0].mass * 6000)
                 }
             }
         })
@@ -297,55 +264,7 @@ export class PhysicalEnvironmentModel
             }
         });
 
-        // this.renderPhys.bounds.min.x = 0;
-        // this.renderPhys.bounds.min.y = 0;
-        // this.renderPhys.bounds.max.x = 8000;
-        // this.renderPhys.bounds.max.y = 800 * 4;
-
         Matter.Render.run(this.renderPhys)
-
-        // Matter.Events.on(this.renderPhys, "afterRender", () => {
-        //     let ctx = this.renderPhys.context;
-
-        //     let thetaV = -7.594;
-        //     let blockPositionVector = 151.327;
-        //     let body = this.#mWorldInter.composites[1].bodies.find(item => item.name === "stage");
-
-        //     let angle = ((90 - body.angle * 180 / Math.PI) - thetaV);
-        //     let forceAngle = -body.angle * 180 / Math.PI + 180//(90 - (body.angle * 180 / Math.PI) - 90);
-
-        //     if (this.testRotate === 1)
-        //         forceAngle += 180
-
-        //     let forceX = body.position.x + Math.cos(angle * Math.PI / 180) * blockPositionVector;
-        //     let forceY = body.position.y - Math.sin(angle * Math.PI / 180) * blockPositionVector;
-
-        //     let forceVX = forceX + Math.cos(forceAngle * Math.PI / 180) * 50;
-        //     let forceVY = forceY - Math.sin(forceAngle * Math.PI / 180) * 50;
-            
-        //     ctx.beginPath();
-        //     ctx.arc(forceX,
-        //             forceY, 3, 0, 2 * Math.PI);
-        //     ctx.fillStyle = "green";
-        //     ctx.fill();
-
-        //     if (this.testRotate !== 0)
-        //     {
-        //         ctx.beginPath();
-        //         ctx.moveTo(forceX,
-        //                 forceY);
-        //         ctx.lineTo(forceVX,
-        //                 forceVY);
-        //         ctx.strokeStyle = "blue";
-        //         ctx.lineWidth = 2;
-        //         ctx.stroke();
-                
-        //         Matter.Body.applyForce(body, {x: forceX, 
-        //                                     y: forceY},
-        //                                     {x:  Math.cos(forceAngle * Math.PI / 180) * 0.0001,
-        //                                     y: -Math.sin(forceAngle * Math.PI / 180) * 0.0001});
-        //     }
-        // });
 
         let mouse = Mouse.create(this.renderPhys.canvas)
         let mouseConstraint = MouseConstraint.create(this.#mEngineInter, {
@@ -369,8 +288,8 @@ export class PhysicalEnvironmentModel
         
         this.#mDockingOperator = new DockingOperator(this.#mWorldInter, this.#mEngineInter, this.#mode);
 
-        engineUpdater.add(this.#mEngine);
-        engineUpdater.add(this.#mEngineInter);
+        engineUpdater.add(this.#mEngine, `${this.#mode}.abs`);
+        engineUpdater.add(this.#mEngineInter, `${this.#mode}.inter`);
 
         return this.renderPhys; // тимчасово
     }
@@ -379,14 +298,6 @@ export class PhysicalEnvironmentModel
     {
         const timestep = 1000 / 60; // 16.666... мс = 60 FPS
 
-        //this.stop(); // якщо вже був запущений
-
-        // setInterval(() => {
-        //     Matter.Engine.update(this.#mEngine, timestep);
-        //     Matter.Engine.update(this.#mEngineInter, timestep);
-        // }, timestep);
-
-        //Runner.run(this.#mRunner, this.#mEngine); // стара версія
     }
 
     stop()
@@ -407,15 +318,12 @@ export class PhysicalEnvironmentModel
         this.renderPhys.canvas = null;
         this.renderPhys.context = null;
 
-
         if (this.render.canvas && this.render.canvas.parentNode) {
             this.render.canvas.parentNode.removeChild(this.render.canvas);
         }
 
         if (this.#mRunnerInter) Runner.stop(this.#mRunnerInter);
         if (this.#mRunner) Runner.stop(this.#mRunner);
-
-        //clearInterval(this.#correctPosition);
 
         Events.off(this.#mEngine, "afterUpdate")
         Events.off(this.#mEngineInter, "afterUpdate")
@@ -437,51 +345,6 @@ export class PhysicalEnvironmentModel
         
         let spacecraft = this.#mBuilder.buildSpaceCraft(item.Name, item.displayName);
 
-        //console.log(spacecraft)
-        // if (spacecraft.id === 10)
-        // {
-        //     console.log(spacecraft)
-        // }
-        // if (spacecraft.id === 4)
-        // {
-        //     console.log(spacecraft)
-        //     setInterval(() => {
-        //         const b1 = spacecraft.bodies[0]
-
-        //         console.log((b1.position.x).toFixed(2) + " " + (b1.position.y).toFixed(2))
-        //     }, 3000);
-        // }
-
-        // if (spacecraft.id === 4)
-        // {
-        //     console.log(spacecraft)
-        //     setTimeout(() => {
-        //         const b1 = spacecraft.bodies
-        //         b1[0].isStatic = true
-        //         console.log(b1[4].position)
-        //     }, 12000);
-
-        //     setInterval(() => {
-        //         const b1 = spacecraft.bodies
-        //         console.log(b1[4].position)
-        //     }, 10000);
-        // }
-
-        // if (spacecraft.id === 10)
-        // {
-        //     console.log(spacecraft)
-        //     setTimeout(() => {
-        //         const b1 = spacecraft.bodies
-        //         b1[0].isStatic = true
-        //         console.log(b1[7].position)
-        //     }, 25000);
-
-        //     setInterval(() => {
-        //         const b1 = spacecraft.bodies
-        //         console.log(b1[7].position)
-        //     }, 10000);
-        // }
-
         spacecraft.requestUndocking = (spacecraftId, portId) => {
             this.#mDockingOperator.doUndock(spacecraftId, portId);
         }
@@ -489,8 +352,6 @@ export class PhysicalEnvironmentModel
             const radius = dis * 10;
 
             const port = spacecraft.bodies.find((item) => {return item.dockId !== null && item.dockId.dock === portId})
-            
-            //console.log(port)
 
             if (!port)
             {
@@ -546,30 +407,13 @@ export class PhysicalEnvironmentModel
                             index: item.docDir
                         });
 
-                        
                     }
                 }
 
-                // console.log(spacecraft)
-                // const data = spacecraft.map(item => {
-                //     if (item.name === "stage")
-                //     {
-                //         return item.vertices.map(({ x, y, index }) => ({
-                //             x: Number(((x - center.x)/10).toFixed(3)),
-                //             y: Number(((y - center.y)/10).toFixed(3)),
                 //             index
-                //         }));
-                //     }
                     
-                //     if (item.dockId) {
-                //         return {
-                //             x: Number(((item.position.x - center.x)/10).toFixed(3)),
-                //             y: Number(((item.position.y - center.y)/10).toFixed(3)),
                 //             angle: item.angle,
                 //             index: "d"
-                //         };
-                //     }
-                // })
 
                 const data = {
                     displayName: displayName,
@@ -636,7 +480,6 @@ export class PhysicalEnvironmentModel
         const spacecraft = this.#mWorld.Composite.find(item => item.id === id);
 
         Composite.remove(this.#mWorld, spacecraft)
-        //this.#mSpaceCrafts.splice(index, 1);
         //! Видалити з самого середовища
     }
 
@@ -722,11 +565,6 @@ export class PhysicalEnvironmentModel
             this.#nearbyObjects.splice(index, 1);
 
             this.#mObjectsTransporter.transportObjectToAbstractPhysicalEnvironment(object)
-
-            if (this.#nearbyObjects.length === 0)
-            {
-                console.log("Inter env is empty");
-            }
         }
     }
 }

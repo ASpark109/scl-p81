@@ -20,8 +20,6 @@ export class ReceiverGCS
         this.#absObj = absObj;
         this._iframe = UserInteractionInterface.getIframeWithId(1000, null);
 
-        console.log(this._iframe)
-
         this.setCarrierFreq(this.#minCarrierFreq);
     }
 
@@ -72,7 +70,6 @@ export class ReceiverGCS
 
     iframe()
     {
-        console.log("IFRAAAAAAAAAME")
         return this._iframe;
     }
 

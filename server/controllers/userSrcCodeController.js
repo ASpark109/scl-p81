@@ -3,100 +3,119 @@ import path from "path";
 
 import { fileURLToPath } from "url";
 
+import { resolveInside } from "../utils/safePath.js";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const SAVE_DIR = path.join(__dirname, "../saved");
 const SUBMIT_DIR = path.join(__dirname, "../submitted");
 
-export const saveCodeFileWithName = (req, res) => {
-    const { project, code, filename } = req.body;
+const sortNames = (names) =>
+    names.sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }));
 
-    if (!project || !code || !filename) {
+export const saveCodeFileWithName = async (req, res) => {
+    const { project, code, filename } = req.body ?? {};
+
+    if (!project || typeof code !== "string" || !filename) {
         return res.status(400).json({ error: "Project, code or filename not provided" });
     }
 
-    const filePath = path.join(SAVE_DIR, project, filename);
+    const filePath = resolveInside(SAVE_DIR, project, filename);
+    if (!filePath) {
+        return res.status(400).json({ error: "Invalid project or filename" });
+    }
 
     if (!fs.existsSync(filePath)) {
         return res.status(404).json({ error: "File does not exist, cannot overwrite" });
     }
 
-    fs.writeFile(filePath, code, (err) => {
-        if (err) {
-            console.error("Error saving file:", err);
-            return res.status(500).json({ error: "Failed to save file" });
-        }
-
-        res.json({ message: "File saved successfully!"});
-    });
+    try {
+        await fs.promises.writeFile(filePath, code, "utf-8");
+        res.json({ message: "File saved successfully!" });
+    } catch (err) {
+        console.error("Error saving file:", err);
+        res.status(500).json({ error: "Failed to save file" });
+    }
 };
 
-export const submitCodeFileWithName = (req, res) => {
-const { filename } = req.body;
-    if (!filename) {
-        return res.status(400).json({ error: "Filename not provided" });
+export const submitCodeFileWithName = async (req, res) => {
+    const { project, filename } = req.body ?? {};
+
+    if (!project || !filename) {
+        return res.status(400).json({ error: "Project or filename not provided" });
     }
 
-    const safeFilename = path.basename(filename);
-
-    const sourcePath = path.join(SAVE_DIR, safeFilename);
-    const targetPath = path.join(SUBMIT_DIR, safeFilename);
+    const sourcePath = resolveInside(SAVE_DIR, project, filename);
+    const targetDir = resolveInside(SUBMIT_DIR, project);
+    if (!sourcePath || !targetDir) {
+        return res.status(400).json({ error: "Invalid project or filename" });
+    }
 
     if (!fs.existsSync(sourcePath)) {
         return res.status(404).json({ error: "Source file does not exist" });
     }
 
-    fs.copyFile(sourcePath, targetPath, (err) => {
-        if (err) {
-        console.error("Error submitting file:", err);
-        return res.status(500).json({ error: "Failed to submit file" });
-        }
-
+    try {
+        await fs.promises.mkdir(targetDir, { recursive: true });
+        await fs.promises.copyFile(sourcePath, path.join(targetDir, path.basename(sourcePath)));
         res.json({ message: "File submitted successfully!" });
-    });
+    } catch (err) {
+        console.error("Error submitting file:", err);
+        res.status(500).json({ error: "Failed to submit file" });
+    }
 };
 
 export const createNewFile = (req, res) => {
-    //TODO
+    res.status(501).json({ error: "Not implemented" });
 };
 
-export const getListOfFileNames = (req, res) => {
-    const {project} = req.query;
+export const getListOfFileNames = async (req, res) => {
+    const { project } = req.query;
 
-    const dirPath = project === null ? SAVE_DIR : path.join(SAVE_DIR, project);
+    const dirPath = resolveInside(SAVE_DIR, project);
+    if (!dirPath) {
+        return res.status(400).json({ error: "Invalid project" });
+    }
 
-    fs.readdir(dirPath, (err, files) => {
-        if (err)
-            return res.status(500).json({ error: "Failed to get list of filenames" });
-        const fileNamesWithoutExt = files.map(file => path.parse(file).name)
-                                         .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
-
-        res.json({ files: fileNamesWithoutExt });
-    });
+    try {
+        const files = await fs.promises.readdir(dirPath);
+        res.json({ files: sortNames(files.map(file => path.parse(file).name)) });
+    } catch (err) {
+        res.status(err.code === "ENOENT" ? 404 : 500).json({ error: "Failed to get list of filenames" });
+    }
 };
 
-export const getCodeFileWithName = (req, res) => {
-    const {filename, project, fileStatus} = req.query;
-    
+export const getCodeFileWithName = async (req, res) => {
+    const { filename, project, fileStatus } = req.query;
+
     let filePath;
-    
+
     switch (fileStatus) {
         case "saved":
-            filePath = path.join(SAVE_DIR, project, filename);
+            filePath = resolveInside(SAVE_DIR, project, filename);
             break;
         case "submitted":
-            filePath = path.join(SUBMIT_DIR, filename);
+            // Submissions are stored per project; older ones lie directly in SUBMIT_DIR.
+            filePath = project ? resolveInside(SUBMIT_DIR, project, filename)
+                               : resolveInside(SUBMIT_DIR, filename);
             break;
         default:
             return res.status(400).json({ error: "Invalid fileStatus" });
     }
 
-    if (!fs.existsSync(filePath)) {
-        return res.status(404).json({ error: "File cannot be found or does not exist" });
+    if (!filePath) {
+        return res.status(400).json({ error: "Invalid project or filename" });
     }
 
-    const code = fs.readFileSync(filePath, "utf-8");
+    try {
+        const code = await fs.promises.readFile(filePath, "utf-8");
+        res.json({ code });
+    } catch (err) {
+        if (err.code === "ENOENT")
+            return res.status(404).json({ error: "File cannot be found or does not exist" });
 
-    res.json({ code });
+        console.error("Error reading file:", err);
+        res.status(500).json({ error: "Failed to read file" });
+    }
 };

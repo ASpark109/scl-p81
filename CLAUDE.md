@@ -13,14 +13,16 @@ Run from the repo root unless noted.
 ```bash
 npm run dev          # runs server + client concurrently (root package.json)
 npm run server        # server only (nodemon server.js), listens on :5000
-npm run client        # client only (react-scripts start), :3000, proxies /api calls to :5000
+npm run client        # client only (Vite dev server), :3000, proxies /usersrc, /testenv, /ndsg to :5000
+npm test              # client unit tests (Vitest)
 ```
 
 Client (`cd client`):
 ```bash
-npm start             # dev server (react-scripts)
-npm run build          # production build
-npm test               # react-scripts test (Jest/RTL) — no test files currently exist in the repo
+npm start             # Vite dev server (config: client/vite.config.js)
+npm run build          # production build into client/build
+npm run preview        # serve the production build locally
+npm test               # Vitest, runs src/**/*.test.{js,jsx} in Node (no DOM)
 ```
 
 Server (`cd server`):
@@ -28,7 +30,7 @@ Server (`cd server`):
 npm start              # nodemon server.js
 ```
 
-There is no lint script; the client relies on CRA's built-in `eslintConfig` in `client/package.json` (`no-unused-vars` and `no-useless-constructor` set to `warn`).
+There is no lint script or ESLint config (the CRA one was removed with the move to Vite). JSX lives only in `.jsx` files — Vite does not parse JSX in `.js`. Toggle the performance overlay with `F3` or `?perf=1` (metrics in `client/src/utils/profiler.js`).
 
 ## Architecture
 
@@ -38,11 +40,11 @@ There is no lint script; the client relies on CRA's built-in `eslintConfig` in `
   - `routes/userSrcCode.js` + `controllers/userSrcCodeController.js` (`/usersrc`) — save/submit/read user-written spacecraft code, one file per spacecraft per project under `server/saved/<project>/<name>.txt`; `submit` copies a saved file into `server/submitted/`.
   - `routes/testenvconfig.js` + `controllers/testEnvConfigController.js` (`/testenv`) — lists and serves test-environment JSON configs from `server/testconfigs/*.json` (these define which spacecraft/ground systems exist in a given "project").
   - `routes/nds.js` (`/ndsg`) — placeholder/health route.
-- `client/` — Create React App. All app code is under `client/src/`.
+- `client/` — React app built with Vite (`client/index.html` is the entry, `src/index.jsx`). All app code is under `client/src/`.
 
 ### Client bootstrap flow
 
-`App.js` reads `?arg=<project>` from the URL (default `project1`), fetches that project's config via `api/testEnvConfigs.js` → server `/testenv/gettestconfig`, and renders `DevelopmentArea` (the main dev workspace) plus two floating overlay windows, `CommandInterface` and `GroundComSystem`. A single `engineUpdater` singleton (`mpce/engineupdater.js`) drives a shared 60Hz tick that steps all active Matter.js engines and calls `ModuleBase.updateAll()` for every registered spacecraft module.
+`App.jsx` reads `?arg=<project>` from the URL (default `project1`), fetches that project's config via `api/testEnvConfigs.js` → server `/testenv/gettestconfig`, and renders `DevelopmentArea` (the main dev workspace) plus two floating overlay windows, `CommandInterface` and `GroundComSystem`. A single `engineUpdater` singleton (`mpce/engineupdater.js`) drives a shared 60Hz tick that steps all active Matter.js engines and calls `ModuleBase.updateAll()` for every registered spacecraft module.
 
 ### Simulation core (`client/src/mpce/`)
 
@@ -75,8 +77,8 @@ This is the most non-obvious piece of the codebase. User-written code for a give
 
 ### Modes: "dev" vs "rt"
 
-Most registries and lookups are keyed by a `mode` string, either `"dev"` (the code-editing/development workspace, `DevelopmentArea`) or `"rt"` (the live-monitor / real-time view, `LiveMonitor` — currently commented out in `App.js`). The two modes maintain fully separate spacecraft/iframe/control-model state so a project can in principle run a dev sandbox and a live monitor side by side.
+Most registries and lookups are keyed by a `mode` string, either `"dev"` (the code-editing/development workspace, `DevelopmentArea`) or `"rt"` (the live-monitor / real-time view, `LiveMonitor` — currently commented out in `App.jsx`). The two modes maintain fully separate spacecraft/iframe/control-model state so a project can in principle run a dev sandbox and a live monitor side by side.
 
 ### Editor & persistence flow
 
-`DevelopmentArea` → `FunctionalEditorPanel` (spacecraft picker) + `CodeEditorWindow` (Monaco editor, `components/CodeEditor`) + `OutputWindow` (renders `console.log` output relayed from the running iframe) + `DisplayObjectArea` (PIXI canvas + Matter debug canvases). Save/submit actions in `App.js` (`saveCounter`/`submitCounter`, bumped by toolbar buttons in `Navbar`) trickle down as trigger props to `SpacecraftCodeRunner`, which calls `api/userSrcCode.js` (`saveCode`/`submitCode`) — server persists to `server/saved/<project>/` and `server/submitted/`.
+`DevelopmentArea` → `FunctionalEditorPanel` (spacecraft picker) + `CodeEditorWindow` (Monaco editor, `components/CodeEditor`) + `OutputWindow` (renders `console.log` output relayed from the running iframe) + `DisplayObjectArea` (PIXI canvas + Matter debug canvases). Save/submit actions in `App.jsx` (`saveCounter`/`submitCounter`, bumped by toolbar buttons in `Navbar`) trickle down as trigger props to `SpacecraftCodeRunner`, which calls `api/userSrcCode.js` (`saveCode`/`submitCode`) — server persists to `server/saved/<project>/` and `server/submitted/`.

@@ -77,7 +77,6 @@ export class Receiver
 
     iframe()
     {
-        console.log(this._iframe)
 
         this.#visualEffects.setVisibleForMs("signalReceived", true, 1500);
 

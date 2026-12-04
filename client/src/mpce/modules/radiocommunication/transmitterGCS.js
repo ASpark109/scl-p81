@@ -41,7 +41,6 @@ export class TransmitterGCM
 
     frequency()
     {
-        console.log(this.#carrierFreq)
         return this.#carrierFreq;
     }
 

@@ -6,6 +6,7 @@ import DevelopmentArea from './components/DevelopmentArea/DevelopmentArea';
 import CommandInterface from './components/CommandInterface/CommandInterface';
 import GroundComSystem from './components/GroundComSystem/GroundComSystem';
 import LiveMonitor from './components/LiveMonitor/LiveMonitor';
+import DebugOverlay from './components/DebugOverlay/DebugOverlay';
 
 import { engineUpdater } from "./mpce/engineupdater";
 import { getTestConfig } from './api/testEnvConfigs';
@@ -114,6 +115,7 @@ function App() {
 
                     <CommandInterface isVisible={isCMDVisible} mode={activeView} spaceCrafts={configuraion.spaceCrafts}></CommandInterface>
                     <GroundComSystem isVisible={isGCSVisible} mode={activeView}></GroundComSystem>
+                    <DebugOverlay />
                 </>
             ) : (
                 <div style={{

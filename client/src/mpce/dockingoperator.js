@@ -1,5 +1,5 @@
 import { SignalSlotDispatcher } from "../mpce/signalslotdispatcher";
-import { DockingTree, DockingNode } from "../mpce/dockingtree";
+import { DockingTree } from "../mpce/dockingtree";
 import { UserInteractionInterface } from "./userinteractioninterface";
 
 import Matter from 'matter-js';
@@ -168,7 +168,6 @@ export class DockingOperator
             bodyA: first,
             bodyB: second,
 
-
             pointA: pair2.A,
             pointB: pair2.B,
 
@@ -197,7 +196,6 @@ export class DockingOperator
         //console.log("dock!");
 
         setTimeout(() => {            
-            
 
             this.dockingFinalizing(dockConstraint1, dockConstraint2, first, second)
 
@@ -224,10 +222,7 @@ export class DockingOperator
         let stif = 0;
 
         const i = setInterval(() => {
-            
             stif += 0.01
-            
-            console.log("fin")
 
             dockConstraint1.stiffness = stif;
             dockConstraint2.stiffness = stif;

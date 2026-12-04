@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { UserInteractionInterface } from "../../mpce/userinteractioninterface";
+import { PerfMetrics } from "../../utils/profiler";
 
 import { saveCode, submitCode} from "../../api/userSrcCode";
 
@@ -32,7 +33,7 @@ function SpacecraftCodeRunner({code,
         if (spaceCraftName === currentSpacecraft)
         {
             const handleSubmit = async () => {
-                const data = await submitCode(code, `${spaceCraftName}.txt`);
+                const data = await submitCode(project, `${spaceCraftName}.txt`);
             };
 
             handleSubmit();
@@ -490,6 +491,7 @@ function SpacecraftCodeRunner({code,
 
             if (type === "call-interface-method" && event.source === iframeRef.current?.contentWindow)
             {
+                PerfMetrics.tick("usercode.rpc");
                 // console.log("call-inter-method " + spaceCraftName)
                 try
                 {

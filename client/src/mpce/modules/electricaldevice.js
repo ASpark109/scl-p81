@@ -35,7 +35,6 @@ export class ElectricalDevice
 
     setPower(power)
     {
-        console.log("wtf " + power)
         this.#power = Math.max(0, Math.min(power, this.#maxPower));
     }
 }

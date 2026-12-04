@@ -41,8 +41,6 @@ class Spacecraft
             return false;
         }
 
-        //console.log(id)
-        
         this.#forceVectors.set(id, {x: 0, y: 0});
     }
 
@@ -78,8 +76,6 @@ class SpaceObject
     }
 }
 
-//=======================================================
-
 export class AbstractEnvironmentModel
 {
     G_CONST = 6.67430E-11;
@@ -101,11 +97,6 @@ export class AbstractEnvironmentModel
     
     constructor()
     {
-        // this.oldVel = 0
-        // setInterval(() => {
-        //             console.log(this.#mSpacecrafts[1].velocity.y - this.oldVel)
-        //             this.oldVel = this.#mSpacecrafts[1].velocity.y
-        // }, 1000)
     }
 
     //: public
@@ -303,7 +294,6 @@ export class AbstractEnvironmentModel
                     }
                     else if (dis > closeDis && sc.isClose === true)
                     {
-                        console.log("dist")
                         this.#closeGroupCount--;
                         sc.isClose = false;
                         let func = this.#callbacks.get("objectsDistancing");
@@ -325,7 +315,6 @@ export class AbstractEnvironmentModel
                 this.#groupLieder.isClose = false;
                 this.#groupLieder = null;
 
-                console.log("Group not exists")
             }
         }
     }
@@ -343,9 +332,6 @@ export class AbstractEnvironmentModel
     //: private
     integratePhysics(dt)
     {
-        // const newTime = performance.now();
-        // let dt = 0;
-
         for (let i = 0; i < this.#mSpacecrafts.length; i++)
         {
             let spacecraft = this.#mSpacecrafts[i];
@@ -368,23 +354,13 @@ export class AbstractEnvironmentModel
 
             spacecraft.grav = {x: ax, y: ay};
 
-            
-
-            //dt = (newTime - this.#oldTime) / 1000;
-
             spacecraft.velocity.x += accX * dt;
             spacecraft.velocity.y += accY * dt;
 
             spacecraft.position.x += spacecraft.velocity.x * dt;
             spacecraft.position.y += spacecraft.velocity.y * dt;
 
-            // if (spacecraft.id === 4)
-            // {
-            //     console.log(Math.hypot(accX, accY) + " " + accX + " " + accY + " " + spacecraft.velocity.y)
-            // }
         }
 
-        // console.log(dt)
-       // this.#oldTime = newTime;
     }
 }

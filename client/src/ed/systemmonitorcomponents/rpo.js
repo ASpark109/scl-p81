@@ -191,7 +191,6 @@ export class RPO extends PIXI.Container
         scalePlus.eventMode = 'static';
         scalePlus.on('pointerdown', () => {
 
-            console.log(this.#prActive + " " + this.#lrfActive)
             if (this.#mode === "PR")
             {
                 this.#scalePR += 0.5;
@@ -216,7 +215,6 @@ export class RPO extends PIXI.Container
 
         scaleMinus.eventMode = 'static';
         scaleMinus.on('pointerdown', () => {
-            console.log(this.#prActive + " " + this.#lrfActive)
             if (this.#mode === "PR")
             {
                 this.#scalePR -= 0.5;

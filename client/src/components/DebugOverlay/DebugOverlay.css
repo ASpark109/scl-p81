@@ -1,0 +1,36 @@
+.perf-overlay {
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    z-index: 10000;
+    padding: 6px 10px;
+    background: rgba(2, 13, 25, 0.85);
+    border: 1px solid #08a337;
+    border-radius: 4px;
+    color: #c8f5d4;
+    font: 11px/1.4 "B612 Mono", monospace;
+    pointer-events: none;
+}
+
+.perf-overlay .perf-title {
+    color: #08a337;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.perf-overlay .perf-hint {
+    float: right;
+    margin-left: 12px;
+    opacity: 0.6;
+    font-weight: normal;
+}
+
+.perf-overlay td {
+    padding: 0 6px 0 0;
+    white-space: nowrap;
+}
+
+.perf-overlay td:last-child {
+    text-align: right;
+    padding-right: 0;
+}

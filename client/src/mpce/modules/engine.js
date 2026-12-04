@@ -119,10 +119,8 @@ export class Engine
 
     start()
     {
-        console.log("want to start engine " + this.#fuelFlow)
         if (this.#fuelFlow > 100)
         {
-            console.log("engine is started")
             this.#isActive = true;
             this.#visualEffect.setVisualAndPlay(this.#visualEffectId, true, true);
             this.#updateState()

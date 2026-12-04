@@ -30,7 +30,8 @@ export const saveCode = async (project, code, filename) => {
     }
 };
 
-export const submitCode = async (code, filename) => {
+// Submits the already saved file: the server copies saved/<project>/<filename>.
+export const submitCode = async (project, filename) => {
     try
     {
         const response = await fetch("/usersrc/submit", {
@@ -38,7 +39,7 @@ export const submitCode = async (code, filename) => {
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({ code, filename })
+            body: JSON.stringify({ project, filename })
         });
 
         const data = await response.json();

@@ -65,7 +65,6 @@ export class Transmitter
 
     sendMessage(msg) // bits 0b10100101000101
     {
-        console.log(this._electricalDevice.currentPower() + " " +this.#minPower)
         if (this.#isBusy || !this.#isEnabled) // this._electricalDevice.currentPower() < this.#minPower
         {
             return false;
